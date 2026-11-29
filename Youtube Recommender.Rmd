@@ -1,0 +1,61 @@
+---
+title: "Discussion 11 | Analyzing YouTube’s Recommender System"
+author: "Renee Watson"
+subtitle: "DATA 607"
+format: html
+---
+
+## Introduction
+
+I chose YouTube because the same viewer can visit with very different goals. For example, I might look for an R tutorial for class in the afternoon and a 1990s-style Christmas story in the evening. I focused on two parts of the desktop website, Home and Up Next, to examine how the system might account for both longer-term interests and what a viewer wants to watch at that moment.
+
+## Scenario design
+
+I applied Forrester’s three-question framework twice because viewers and YouTube share an interest in relevant recommendations, but they judge success differently. A viewer might consider the session successful after finding one video, while YouTube’s stated goals include helping viewers find videos and maintaining their satisfaction over time. [Forrester (2004)](https://www.forrester.com/press-newsroom/forrester-introduces-a-disciplined-approach-to-customer-experience/) and [YouTube Help](https://support.google.com/youtube/answer/16533387?hl=en).
+
+| Scenario design question | Viewer perspective | YouTube perspective |
+|---|---|---|
+| Who are the target users? | Returning viewers who use one account for multiple purposes, such as students who watch tutorials and entertainment. | The recommendation and product teams serving viewers across different topics, formats, and session goals. |
+| What are their goals? | Find a relevant video quickly, continue an episode or tutorial when desired, and keep one-off viewing from dominating future suggestions. | Help viewers find videos they want, support discovery of relevant creators, and maintain long-term viewer satisfaction. |
+| How can the recommender help? | Use Home to offer options across recurring interests and Up Next to suggest a relevant continuation. Give viewers easy ways to correct unwanted suggestions. | Combine viewing behavior, direct feedback, and satisfaction data. Evaluate whether people find useful videos and remain satisfied over time. |
+
+## Reverse engineering Home and Up Next
+
+I used the placement of recommendations and the feedback controls described in YouTube’s public interface documentation as clues. I compared those clues with YouTube’s technical publications to infer how the system might work.
+
+| Interface feature | What it suggests |
+|---|---|
+| **Home** presents suggestions before the viewer chooses a video. | The system has to infer what the viewer may want from prior activity. YouTube says watch history is the primary signal on Home. Subscriptions and videos enjoyed by similar viewers can also contribute. |
+| **Up Next** appears alongside a video that is already playing. | The current video gives the system a stronger clue about the viewer’s immediate goal. YouTube identifies the current video as the main signal for what to play next. For example, an R tutorial could lead to a related lesson even if the viewer also watches holiday dramas. |
+| The recommendation menu offers **Not interested** and **Don’t recommend channel**. | YouTube can use explicit negative feedback alongside implicit signals such as watch behavior. The two controls let viewers respond to an individual suggestion or indicate that suggestions from a channel are unwanted. |
+
+YouTube documents these surfaces and signals in its guides to [how recommendations work](https://support.google.com/youtube/answer/16089387?hl=en) and [how to manage recommendations](https://support.google.com/youtube/answer/6342839?hl=en).
+
+### Published interface example
+
+YouTube’s 2021 blog post shows examples of both Home and Up Next. The Home example illustrates the recommendations viewers can browse before picking a video. The Up Next example places suggestions alongside a video already in progress. The post also describes a viewer watching a COVID-19 vaccine video who might see more videos about the vaccine alongside a comedy sketch or a talk drawn from their other interests. This illustrates how the current video can guide Up Next while watch history still contributes to the mix. I used YouTube’s published examples to examine the interface. [Goodrow (2021)](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/).
+
+### Technical interpretation
+
+The use of what similar viewers watched is consistent with **collaborative filtering**. YouTube also describes using viewers’ preferences for themes, topics, and formats. Together, these signals suggest that YouTube combines behavioral patterns with information about content and viewing context. A related video in Up Next could appear because many people watched the two videos together, because they cover the same topic, or because several signals agree. The visible recommendation alone cannot reveal which signal mattered most. [YouTube Help](https://support.google.com/youtube/answer/16533387?hl=en).
+
+Covington, Adams, and Sargin (2016) described a two-stage design. **Candidate generation** narrowed a large collection to a smaller set of possible videos, and **ranking** ordered those candidates for the viewer. That design offers a plausible explanation for how YouTube can recommend videos from a large catalog. YouTube later described using clicks, watch time, likes, dislikes, shares, and satisfaction surveys. These sources describe signals and a historical architecture, while the current model and its exact weights remain unverified in this analysis. [Covington et al. (2016)](https://doi.org/10.1145/2959100.2959190) and [YouTube Blog (2021)](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/).
+
+## Recommendations for improvement
+
+1. **Add topic-level feedback.** Offer a “Show me less of this topic” option in the Home recommendation menu. For example, someone who keeps seeing R tutorials from several channels after finishing a class could ask to see fewer tutorials on that topic. Give the control an accessible label, confirm the topic that will be shown less often, and offer an undo action. In an A/B test, compare how often the topic reappears in the next week and whether viewers rate their Home recommendations as more relevant.
+2. **Add a session-only viewing option.** Offer a control such as “Use this topic for this session” that keeps Up Next relevant to the current activity while limiting how much the session influences future Home suggestions. Compare the option with the existing experience using viewer-rated relevance on both surfaces.
+3. **Make room for relevant creators a viewer has never watched.** Test reserving a small share of Home recommendations for unfamiliar channels that match a viewer’s interests. Measure first-time watches of those channels alongside satisfaction ratings to check whether the added variety improves discovery.
+
+## Conclusion
+
+Home and Up Next serve different points in a viewing session. Home helps viewers decide what to watch, while Up Next helps them continue from their current video. I would prioritize topic-level feedback because a viewer can lose interest in a topic that appears across several channels. A single topic-level action would let viewers adjust future Home suggestions without dismissing one video at a time.
+
+## References
+
+- Covington, P., Adams, J., & Sargin, E. (2016). [Deep neural networks for YouTube recommendations](https://doi.org/10.1145/2959100.2959190). *Proceedings of the 10th ACM Conference on Recommender Systems*, 191–198.
+- Forrester Research. (2004). [Forrester introduces a disciplined approach to customer experience](https://www.forrester.com/press-newsroom/forrester-introduces-a-disciplined-approach-to-customer-experience/).
+- Goodrow, C. (2021, September 15). [On YouTube’s recommendation system](https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/). *YouTube Blog*.
+- YouTube Help. (n.d.). [How YouTube recommendations work](https://support.google.com/youtube/answer/16089387?hl=en).
+- YouTube Help. (n.d.). [Manage your recommendations and search results](https://support.google.com/youtube/answer/6342839?hl=en).
+- YouTube Help. (n.d.). [YouTube’s recommendation system](https://support.google.com/youtube/answer/16533387?hl=en).
